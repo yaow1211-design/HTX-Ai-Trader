@@ -59,13 +59,20 @@ class HummingbotClient:
             return data["connectors"]
         return []
 
-    def get_candles(self, symbol: str, interval: str, max_records: int = 120) -> Dict[str, Any]:
+    def get_candles(
+        self,
+        symbol: str,
+        interval: str,
+        max_records: int = 120,
+        connector: str = "htx",
+    ) -> Dict[str, Any]:
         trading_pair = symbol.replace("/", "-")
+        safe_connector = (connector or "htx").strip().lower() or "htx"
         # Path shape per Hummingbot market-data docs; fall back to query params.
         try:
             return self._request(
                 "GET",
-                f"/market-data/candles/binance/{trading_pair}/{interval}",
+                f"/market-data/candles/{safe_connector}/{trading_pair}/{interval}",
                 params={"max_records": max_records},
             )
         except HummingbotError:
@@ -73,7 +80,7 @@ class HummingbotClient:
                 "GET",
                 "/market-data/candles",
                 params={
-                    "connector": "binance",
+                    "connector": safe_connector,
                     "trading_pair": trading_pair,
                     "interval": interval,
                     "max_records": max_records,

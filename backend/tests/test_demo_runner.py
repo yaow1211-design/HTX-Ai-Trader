@@ -13,6 +13,10 @@ class DemoRunnerTest(unittest.TestCase):
         self.assertIn("executionLogs", result)
         self.assertIn("proof", result)
         self.assertIn(result["market"]["source"], {"local_sample", "htx_cached", "htx_live"})
+        self.assertEqual(result["engine"]["execution"], "htx_paper")
+        self.assertTrue(result["engine"]["executionPaperMode"])
+        self.assertTrue(result["executionLogs"])
+        self.assertTrue(all("No real HTX order was sent" in item["message"] for item in result["executionLogs"]))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 ## Goal
 
-ProfitPrince needs a lightweight way to show that strategy versions, backtest results, and simulated execution logs are traceable and tamper-evident.
+ProfitPrince needs a lightweight way to show that strategy versions, backtest results, and HTX paper execution logs are traceable and tamper-evident.
 
 The MVP implements local proof hashes. Testnet anchoring is a P1 extension.
 
@@ -12,7 +12,7 @@ Inputs:
 
 - Strategy JSON.
 - Backtest result JSON.
-- Simulated execution log JSON.
+- HTX paper execution log JSON.
 - Strategy version.
 
 Outputs:
@@ -49,7 +49,7 @@ The combined proof hash is derived from:
 }
 ```
 
-This lets the UI show one record that links the strategy, backtest, and simulated execution together.
+This lets the UI show one record that links the strategy, backtest, and HTX paper execution together.
 
 ## What This Proves
 
@@ -57,7 +57,7 @@ The MVP proof can show:
 
 - A displayed strategy has a stable hash.
 - A displayed backtest has a stable hash.
-- A displayed simulated execution log has a stable hash.
+- A displayed HTX paper execution log has a stable hash.
 - Any change to these records changes the proof hash.
 
 ## What This Does Not Prove

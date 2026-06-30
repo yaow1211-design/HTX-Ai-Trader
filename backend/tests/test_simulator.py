@@ -16,6 +16,7 @@ class SimulatorTest(unittest.TestCase):
         self.assertIn("order_created", events)
         self.assertIn("order_filled", events)
         self.assertIn(logs[-1].status, {"closed", "filled"})
+        self.assertTrue(all("No real HTX order was sent" in item.message for item in logs))
 
 
 if __name__ == "__main__":

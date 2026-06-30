@@ -165,3 +165,25 @@ def test_htx_connector_status_detects_huobi_or_htx(monkeypatch):
         "paperTradeP1": True,
         "message": "Hummingbot HTX/Huobi connector is available for P1 paper-trade validation.",
     }
+
+
+def test_hummingbot_client_get_candles_uses_htx_connector_by_default():
+    calls = []
+    client = object.__new__(hummingbot_client.HummingbotClient)
+
+    def fake_request(method, path, **kwargs):
+        calls.append((method, path, kwargs))
+        if len(calls) == 1:
+            raise hummingbot_client.HummingbotError("primary path unavailable")
+        return {"candles": []}
+
+    client._request = fake_request
+
+    result = hummingbot_client.HummingbotClient.get_candles(client, "BTC/USDT", "1h", max_records=30)
+
+    assert result == {"candles": []}
+    assert calls[0][1] == "/market-data/candles/htx/BTC-USDT/1h"
+    assert calls[0][2]["params"] == {"max_records": 30}
+    assert calls[1][1] == "/market-data/candles"
+    assert calls[1][2]["params"]["connector"] == "htx"
+    assert calls[1][2]["params"]["trading_pair"] == "BTC-USDT"

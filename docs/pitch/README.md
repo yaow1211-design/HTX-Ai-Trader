@@ -14,7 +14,7 @@ Solution:
 ProfitPrince turns natural language into a reproducible HTX strategy workflow.
 
 Proof:
-Strategy JSON, backtest metrics, simulated order logs, and hashes.
+Strategy JSON, backtest metrics, HTX paper execution logs, and hashes.
 
 HTX Fit:
 HTX pairs, HTX market data, future HTX trading API, and `$HTX` strategy marketplace potential.
@@ -28,5 +28,5 @@ The full demo should fit in 3-5 minutes:
 2. Strategy generation.
 3. Backtest and benchmark.
 4. AI risk explanation.
-5. Simulated HTX execution.
+5. HTX paper execution.
 6. Proof hash and future ecosystem plan.

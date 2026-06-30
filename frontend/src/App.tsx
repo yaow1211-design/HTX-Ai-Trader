@@ -65,7 +65,7 @@ function executionLabel(executionSource: string): string {
 function orderSafetyLabel(executionSource: string): string {
   return isHtxPaperExecution(executionSource)
     ? "No real HTX order was sent"
-    : "Local preview only. No HTX paper execution was run";
+    : "No real HTX order was sent. Local preview only because backend HTX paper execution was unavailable.";
 }
 
 export default function App() {
@@ -132,7 +132,7 @@ export default function App() {
           symbol: strategy.symbol,
           price: t.exitPrice,
           quantity: t.quantity,
-          message: `net PnL ${t.netPnl}`,
+          message: `Local preview trade closed with net PnL ${t.netPnl}. No real HTX order was sent.`,
         }));
       } else {
         backtest = { ...sampleResult.backtest, dataSource: "local_sample_preview" };

@@ -15,10 +15,10 @@ export function OrdersTable({ logs, executionSource }: Props) {
   const heading = usingHtxPaperExecution ? "HTX paper execution" : "Local preview execution";
   const subline = usingHtxPaperExecution
     ? "No real HTX order was sent"
-    : "Local preview only. No HTX paper execution was run";
+    : "No real HTX order was sent. Local preview only because backend HTX paper execution was unavailable.";
   const emptyMessage = usingHtxPaperExecution
     ? "No HTX paper execution logs"
-    : "No local preview execution logs";
+    : "No local preview execution logs. No real HTX order was sent.";
 
   return (
     <section className="table-section">

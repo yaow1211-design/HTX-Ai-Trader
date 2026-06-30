@@ -25,34 +25,34 @@
 
 Implementation targets the `Build-Profit/HTX-Ai-Trader` repository.
 
-- `backend/app/services/htx_market.py`  
+- `backend/app/services/htx_market.py`
   Existing HTX public market adapter. Reuse `get_klines()`, `get_klines_with_fine()`, and `make_fine_fetch_callback()` instead of creating a second market client.
 
-- `backend/app/services/htx_paper_execution.py`  
+- `backend/app/services/htx_paper_execution.py`
   New focused service. Owns HTX-driven paper execution. It consumes `Strategy`, HTX `Kline` arrays, optional fine candles, and returns execution logs plus metadata.
 
-- `backend/app/api/trade.py`  
+- `backend/app/api/trade.py`
   Existing trade API. Add a new `POST /api/trade/htx-paper` route without changing the current `/api/trade/simulate` route.
 
-- `backend/tests/test_htx_paper_execution.py`  
+- `backend/tests/test_htx_paper_execution.py`
   New unit tests for paper execution semantics: source labeling, no real-order wording, take-profit, stop-loss, manual close, and fine-candle resolution.
 
-- `backend/tests/test_api_routes.py`  
+- `backend/tests/test_api_routes.py`
   Extend existing API route tests to cover `/api/trade/htx-paper`.
 
-- `frontend/src/types.ts`  
+- `frontend/src/types.ts`
   Add optional execution metadata fields if missing: `engine`, `source`, `dataSource`, and `paperMode`.
 
-- `frontend/src/api/backend.ts`  
+- `frontend/src/api/backend.ts`
   New small frontend API client for backend-owned routes if no such file exists. It should call `/api/trade/htx-paper` and `/api/proof/hash`.
 
-- `frontend/src/App.tsx`  
+- `frontend/src/App.tsx`
   Wire the demo action so HTX paper execution is the default execution step after strategy/backtest/risk. Keep the Hummingbot panel visible as an optional integration panel, not the required path.
 
-- `docs/pitch/demo-script.md`  
+- `docs/pitch/demo-script.md`
   Update final demo script to say “HTX API + HTX paper execution” instead of the legacy exchange path or generic simulated execution.
 
-- `docs/htx-integration.md`  
+- `docs/htx-integration.md`
   Update integration doc with P0/P1/P2 boundaries.
 
 ---
@@ -981,7 +981,7 @@ Future:
 In `README.md`, ensure the “Submission Checklist” and “Local Run” sections do not mention the legacy exchange path as the main demo path. Add this bullet under HTX integration:
 
 ```markdown
-- HTX paper execution is used for the MVP execution demo. No real HTX order is sent.
+- HTX paper execution is used for the MVP execution demo. No real HTX order was sent.
 ```
 
 - [ ] **Step 5: Run copy safety scan**
@@ -1125,11 +1125,11 @@ git commit -m "docs: add final HTX demo acceptance checklist"
 
 ## Self-Review
 
-**Spec coverage:**  
+**Spec coverage:**
 The plan covers HTX API as P0 through the existing `htx_market` adapter, adds HTX paper execution, exposes an API route, wires frontend calls, preserves proof hashing, updates public docs, and leaves Hummingbot HTX connector validation as P1. Real HTX order placement, legacy exchange final-demo usage, and complex proof systems are explicitly excluded from P0.
 
-**Placeholder scan:**  
+**Placeholder scan:**
 No placeholder markers, empty task, “similar to,” or undefined future implementation steps remain. Each code task includes concrete test code, implementation code, commands, and expected outcomes.
 
-**Type consistency:**  
+**Type consistency:**
 Backend interfaces consistently use `Strategy`, `Kline`, `ExecutionLog`, and `run_htx_paper_execution(...)`. Frontend interfaces consistently use `HtxPaperExecutionResult`, `BackendProofRecord`, `runHtxPaperExecution(...)`, and `generateBackendProof(...)`.

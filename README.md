@@ -248,7 +248,7 @@ ProfitPrince is designed around HTX trading scenarios:
 - Future HTX trading API authorization.
 - Strategy templates for HTX active traders.
 - Potential $HTX utility for advanced strategies, subscriptions, publishing, and governance.
-- HTX paper execution is used for the MVP execution demo. No real HTX order is sent.
+- HTX paper execution is used for the MVP execution demo. No real HTX order was sent.
 
 ---
 

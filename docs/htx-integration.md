@@ -81,7 +81,7 @@ The MVP HTX paper execution flow remains safety-bounded:
 - Stop-loss triggered.
 - Manual stop.
 
-No real HTX order is sent in the MVP. This is a deliberate safety boundary for hackathon demonstration and compliance.
+No real HTX order was sent in the MVP. This is a deliberate safety boundary for hackathon demonstration and compliance.
 
 ## Future HTX API Extension
 

@@ -24,7 +24,7 @@ Natural-language strategy idea
 -> HTX market data / cached snapshot / local fallback
 -> reproducible backtest
 -> AI risk explanation
--> simulated execution ledger
+-> HTX paper execution logs
 -> proof hash
 ```
 
@@ -35,7 +35,7 @@ Use:
 - Strategy assistant.
 - Backtest validation.
 - Risk explanation.
-- Simulated execution.
+- HTX paper execution.
 - Verifiable strategy record.
 
 Avoid:

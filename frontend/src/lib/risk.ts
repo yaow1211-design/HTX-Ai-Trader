@@ -6,7 +6,7 @@ export function explainRisk(strategy: Strategy, backtest: BacktestResult): RiskR
 
   if (backtest.maxDrawdownPercent > strategy.risk.max_drawdown_percent) {
     warnings.push("Backtest drawdown exceeded the user-defined threshold.");
-    suggestions.push("Reduce position size or tighten entry conditions before simulation.");
+    suggestions.push("Reduce position size or tighten entry conditions before HTX paper execution.");
   }
   if (backtest.tradeCount === 0) {
     warnings.push("The strategy did not trigger any completed trades in the selected sample.");
@@ -25,8 +25,8 @@ export function explainRisk(strategy: Strategy, backtest: BacktestResult): RiskR
   if (!suggestions.length) suggestions.push("Run the strategy against additional time windows before real trading.");
 
   const score = riskScore(strategy, backtest);
-  let recommendation = "simulate_only";
-  if (score <= 35 && backtest.tradeCount > 0) recommendation = "suitable_for_demo_simulation";
+  let recommendation = "htx_paper_only";
+  if (score <= 35 && backtest.tradeCount > 0) recommendation = "suitable_for_demo_htx_paper";
   else if (score >= 70) recommendation = "do_not_execute_live";
 
   return {
