@@ -14,7 +14,7 @@ export function OrdersTable({ logs, executionSource }: Props) {
   const usingHtxPaperExecution = isHtxPaperExecution(executionSource);
   const heading = usingHtxPaperExecution ? "HTX paper execution" : "Local preview execution";
   const subline = usingHtxPaperExecution
-    ? "Paper-only simulation. No exchange order was sent."
+    ? "No real HTX order was sent"
     : "Local preview only. No HTX paper execution was run";
   const emptyMessage = usingHtxPaperExecution
     ? "No HTX paper execution logs"

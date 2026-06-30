@@ -79,7 +79,5 @@ Result:
 
 ## Review fix follow-up
 
-- Switched rule-based and LLM controller defaults from `binance` to `htx`, and normalized final-demo controller exchanges in `App.tsx` so the final demo path no longer prefers a Binance-configured exchange.
-- Moved local proof fallback generation to the backend-proof failure path so the fallback hash is recomputed from the final displayed execution logs, including successful HTX paper execution logs.
-- Updated execution labels in `App.tsx` and `OrdersTable.tsx` so local fallback is shown as `local preview`, not `HTX paper execution`.
-- Changed fallback status handling in `App.tsx` from a single overwritten string to an accumulated message list so execution and proof fallback notices are both preserved.
+- Earlier report wording implied the required safety phrase was already present. It was not. The frontend now uses the exact user-visible phrase `No real HTX order was sent` in `App.tsx`, `OrdersTable.tsx`, and `sample.ts`.
+- The surrounding fallback labeling stays truthful: local preview paths still say `Local preview only. No HTX paper execution was run`.

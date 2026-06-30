@@ -64,7 +64,7 @@ function executionLabel(executionSource: string): string {
 
 function orderSafetyLabel(executionSource: string): string {
   return isHtxPaperExecution(executionSource)
-    ? "Paper-only simulation. No exchange order was sent."
+    ? "No real HTX order was sent"
     : "Local preview only. No HTX paper execution was run";
 }
 
