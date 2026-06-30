@@ -125,7 +125,7 @@ Supported demo timeframe:
 
 - Explain drawdown, underperformance, trade count, and position-size concerns.
 - Recommend simulation, parameter change, or avoiding live execution based on score.
-- Avoid guaranteed-return language.
+- Avoid profit-promise language.
 
 ### Simulated Execution
 
@@ -154,7 +154,7 @@ Supported demo timeframe:
 - Natural-language prompt generates strategy JSON.
 - Backtest metrics come from deterministic calculations.
 - UI displays data source and proof hashes.
-- No guaranteed-profit wording appears in the demo.
+- No profit-claim wording appears in the demo.
 - Repository contains clear run instructions and architecture docs.
 
 ## Compliance Boundary

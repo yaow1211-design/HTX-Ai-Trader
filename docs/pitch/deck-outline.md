@@ -38,7 +38,7 @@ ProfitPrince turns a natural-language trading idea into:
 Show the MVP loop:
 
 ```text
-Prompt -> Strategy JSON -> Backtest -> Risk -> Simulated Orders -> Proof
+Prompt -> Strategy JSON -> Backtest -> Risk -> HTX Paper Execution -> Proof
 ```
 
 Use one BTC/USDT prompt and one screenshot of the console.
@@ -60,16 +60,17 @@ Near-term:
 
 Current MVP:
 
-- HTX-compatible market K-line adapter.
+- HTX-compatible public K-line adapter.
 - BTC/USDT and ETH/USDT trading pairs.
-- Last-successful HTX snapshot and local fallback for demo stability.
-- Simulated HTX execution workflow.
+- Live HTX data, cached HTX snapshot, and local sample fallback.
+- HTX-driven backtesting.
+- HTX paper execution workflow with no real-money orders.
 
 Future:
 
-- HTX trading API integration.
-- Imported user trade history.
-- HTX-native strategy marketplace.
+- Read-only HTX account import.
+- Hummingbot HTX/Huobi connector validation.
+- Optional real HTX trading API integration only after explicit authorization and risk gates.
 
 ## 7. Web3 Contribution
 
@@ -96,7 +97,7 @@ Show the dashboard:
 - Metrics.
 - Equity curve.
 - Risk report.
-- Simulated orders.
+- HTX paper execution log.
 - Proof hashes.
 
 ## 9. Architecture
@@ -119,7 +120,7 @@ State clearly:
 
 - No custody.
 - No real-money orders in MVP.
-- No guaranteed returns.
+- No profit promises.
 - Risk-aware research and simulation only.
 
 ## 11. Roadmap

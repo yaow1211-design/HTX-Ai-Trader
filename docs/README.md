@@ -23,6 +23,6 @@ The repository is organized so each member can find the documents that match the
 ## Rules
 
 - Plans in `docs/plans/` are not implementation approval by themselves. Work starts only after the plan is approved.
-- Keep product claims compliance-safe: no guaranteed profit, no unverifiable win-rate claims, no "risk-free" wording.
+- Keep product claims compliance-safe: no profit promises, no unverifiable win-rate claims, no wording that implies losses can be avoided.
 - Prefer small documents with clear ownership over one giant shared file.
 - When a technical decision changes, update the relevant document before or with the code change.

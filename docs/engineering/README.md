@@ -34,7 +34,7 @@ If time is tight, direct push to `main` is acceptable only when:
 ## Review Checklist
 
 - Does it match the PRD loop?
-- Does it avoid guaranteed-return wording?
+- Does it avoid profit-promise wording?
 - Are metrics reproducible?
 - Does it degrade cleanly when HTX API is unavailable?
 - Is sensitive configuration excluded from Git?

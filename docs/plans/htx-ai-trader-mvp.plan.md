@@ -102,7 +102,7 @@ Natural-language strategy idea
 -> dashboard display
 ```
 
-The product must not claim guaranteed returns, risk-free profit, or unverifiable fixed win rates.
+The product must not claim promised returns, loss-free profit, or unverifiable fixed win rates.
 
 ## 4. Lessons to Absorb
 

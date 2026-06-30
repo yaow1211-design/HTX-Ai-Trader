@@ -150,7 +150,7 @@ This keeps the demo usable even when external network access is unreliable.
 - No exchange API keys.
 - No custody.
 - No real-money order placement.
-- No guaranteed-return claims.
+- No profit promises.
 
 ## Current Limitations
 

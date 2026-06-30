@@ -89,17 +89,18 @@ Explain:
 
 "The risk agent does not invent performance numbers. It explains the backtest result, highlights underperformance or drawdown issues, and recommends parameter changes before execution."
 
-### 3:00-3:35 Simulated Orders
+### 3:00-3:35 HTX Paper Execution
 
 Point to:
 
-- Order created.
-- Order filled.
-- Stop-loss or take-profit trigger.
+- HTX paper order created.
+- HTX paper order filled.
+- Take-profit or stop-loss trigger.
+- “No real HTX order was sent” safety label.
 
 Explain:
 
-"The MVP uses simulated execution only. It does not custody funds or send real exchange orders."
+"The MVP uses HTX market-data backed paper execution. It shows how the strategy would move through an order lifecycle without custodying funds or sending live HTX orders."
 
 ### 3:35-4:15 Proof Hash
 

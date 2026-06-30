@@ -13,7 +13,7 @@ Demo Mode must run without external dependency risk:
 - Load bundled BTC/USDT and ETH/USDT K-line samples if no cached snapshot exists.
 - Run backtest.
 - Generate risk report.
-- Generate simulated orders.
+- Generate HTX paper execution logs.
 - Generate proof hashes.
 
 ## Acceptance Checklist
@@ -22,9 +22,9 @@ Demo Mode must run without external dependency risk:
 - [x] Backtest changes when parameters change.
 - [x] Metrics are not fixed display numbers.
 - [x] UI labels data source clearly.
-- [x] Simulated orders are linked to strategy version.
+- [x] HTX paper execution logs are linked to strategy version.
 - [x] Proof hash changes when strategy or result changes.
-- [x] No guaranteed-profit wording appears in the final demo.
+- [x] No profit-claim wording appears in the final demo.
 
 ## Verified Commands
 
