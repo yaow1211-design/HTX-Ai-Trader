@@ -105,7 +105,7 @@ ProfitPrince can support:
 
 - Strategy research for HTX users.
 - HTX pair-specific backtesting.
-- Risk-aware simulated execution.
+- Risk-aware HTX paper execution.
 - Verifiable strategy record history.
 - Future strategy marketplace tied to creator reputation.
 
@@ -114,7 +114,7 @@ ProfitPrince can support:
 Use:
 
 - "HTX market-data backed strategy workflow."
-- "Simulated HTX execution in MVP."
+- "HTX API-backed paper execution in MVP."
 - "Ready for HTX trading API integration."
 - "No custody and no real order placement in MVP."
 

@@ -30,7 +30,7 @@ ProfitPrince turns a natural-language trading idea into:
 - Strategy JSON.
 - HTX market-data backtest.
 - Risk explanation.
-- Simulated order lifecycle.
+- HTX paper order lifecycle.
 - Proof hashes.
 
 ## 4. Demo Workflow

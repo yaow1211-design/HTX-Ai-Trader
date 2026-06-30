@@ -287,7 +287,7 @@ Backend:
 - HTX market adapter.
 - Backtesting engine.
 - Risk explanation module.
-- Simulated trading module.
+- HTX paper execution module.
 - Hash / proof service.
 - Hummingbot facade (optional, local engines as fallback).
 - AI strategy agent (rule-based + optional LLM for Hummingbot controller configs).
@@ -321,7 +321,7 @@ Web3:
 - Natural-language strategy parser.
 - Basic backtesting engine.
 - AI risk explanation.
-- Simulated trading lifecycle.
+- HTX paper order lifecycle.
 - Strategy performance dashboard.
 - Hash generation for strategy, backtest, and execution logs.
 
@@ -350,7 +350,7 @@ Web3:
 | D1 | Product positioning, PRD, demo story, frontend issue fixes | Runnable frontend and confirmed MVP scope |
 | D2-D3 | Backend skeleton, strategy JSON, market data adapter, fallback data | Frontend-backend integration |
 | D4-D5 | Backtesting engine, equity curve, risk explanation, strategy versions | Natural language to backtest loop |
-| D6 | Simulated trading, logs, dashboard, proof hashes | Complete MVP demo loop |
+| D6 | HTX paper execution, logs, dashboard, proof hashes | Complete MVP demo loop |
 | D7 | README, deployment docs, pitch deck, demo video | Submission-ready package |
 
 ---
@@ -360,7 +360,7 @@ Web3:
 | Member | Role | Responsibilities |
 | --- | --- | --- |
 | Product / Pitch Lead | Product, business, and presentation | Positioning, PRD, business model, pitch story, demo script |
-| Trading Engine Lead | Trading system and execution | Auto-trading framework, exchange API adapter, simulated trading flow |
+| Trading Engine Lead | Trading system and execution | Auto-trading framework, exchange API adapter, HTX paper execution flow |
 | Backend / Web3 / ZK Lead | Backend and proof layer | API architecture, proof module, strategy versions, ZK research |
 | Strategy / QA Lead | Strategy and testing | Trading rules, backtest validation, risk rules, test cases |
 | Backend / Infra Lead | Infrastructure | API service, database, deployment, logs, system stability |
