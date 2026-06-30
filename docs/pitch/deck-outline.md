@@ -121,7 +121,7 @@ State clearly:
 - No custody.
 - No real-money orders in MVP.
 - No profit promises.
-- Risk-aware research and simulation only.
+- Risk-aware research and HTX paper execution only.
 
 ## 11. Roadmap
 

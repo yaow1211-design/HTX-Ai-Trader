@@ -176,7 +176,7 @@ If the backtest exceeds the user-defined risk threshold, the AI should recommend
 
 The MVP uses HTX market-data backed paper execution by default. It does not custody user funds and does not perform real-money trading.
 
-The simulation module supports:
+The HTX paper execution module supports:
 
 - Mock order creation.
 - Mock fills.
@@ -209,7 +209,7 @@ The proof module generates hashes for:
 
 - Strategy JSON.
 - Backtest result.
-- Simulated execution log.
+- HTX paper execution log.
 
 MVP can display local hashes and simulated on-chain records. The P1 version can write these hashes to a testnet smart contract.
 
@@ -294,7 +294,7 @@ Backend:
 
 Web3:
 
-- MVP: local hash and simulated chain record.
+- MVP: local hash and HTX paper execution record.
 - P1: testnet smart contract for strategy, backtest, and execution log hashes.
 
 ---
