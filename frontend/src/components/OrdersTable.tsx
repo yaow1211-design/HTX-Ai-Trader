@@ -9,9 +9,10 @@ export function OrdersTable({ logs }: Props) {
   return (
     <section className="table-section">
       <div className="panel-head">
-        <h2>Simulated Orders</h2>
+        <h2>HTX paper execution</h2>
         <span className="mono-chip">{logs.length} logs</span>
       </div>
+      <p className="subline">No real HTX order was sent</p>
       <div className="table-wrap">
         <table>
           <thead>
@@ -26,7 +27,7 @@ export function OrdersTable({ logs }: Props) {
           <tbody>
             {logs.length === 0 ? (
               <tr>
-                <td colSpan={5} className="empty-cell">No simulated order logs</td>
+                <td colSpan={5} className="empty-cell">No HTX paper execution logs</td>
               </tr>
             ) : (
               logs.map((log, i) => (

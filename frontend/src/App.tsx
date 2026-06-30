@@ -3,6 +3,7 @@ import { parseStrategy, ruleMapper } from "./lib/strategy";
 import { runBacktest } from "./lib/backtest";
 import { explainRisk } from "./lib/risk";
 import { generateProof } from "./lib/proof";
+import { generateBackendProof, runHtxPaperExecution } from "./api/backend";
 import { loadLlmSettings, saveLlmSettings, tryLlm } from "./lib/llm";
 import { fetchCandles, loadHbAuth, saveHbAuth } from "./api/hb";
 import { presets } from "./lib/presets";
@@ -38,6 +39,8 @@ export default function App() {
   const [result, setResult] = useState<DemoResult | null>(null);
   const [llmSettings, setLlmSettings] = useState<LlmSettings | null>(() => loadLlmSettings());
   const [hbAuth, setHbAuth] = useState<HbAuthSettings>(() => loadHbAuth());
+  const [executionSource, setExecutionSource] = useState("local_preview");
+  const [statusMessage, setStatusMessage] = useState("");
 
   const hbHealth = useHbHealth();
   const bot = useBotPolling();
@@ -45,6 +48,8 @@ export default function App() {
   const handleRunDemo = useCallback(async () => {
     setRunning(true);
     setError(null);
+    setExecutionSource("local_preview");
+    setStatusMessage("");
     try {
       const strategy = parseStrategy(strategyText);
       const { controller: ruleController, warnings } = ruleMapper(strategyText);
@@ -63,7 +68,7 @@ export default function App() {
       }
 
       const cfg = controller.config as Record<string, unknown>;
-      const exchange = String(cfg.exchange ?? "binance");
+      const exchange = String(cfg.exchange ?? "htx");
       const tradingPair = String(cfg.trading_pair ?? strategy.symbol.replace("/", "-"));
       const interval = String(cfg.candles_interval ?? strategy.timeframe);
 
@@ -71,7 +76,7 @@ export default function App() {
       let dataSource = "local_sample";
       try {
         klines = await fetchCandles(exchange, tradingPair, interval, 120);
-        if (klines.length >= 2) dataSource = "hummingbot";
+        if (klines.length >= 2) dataSource = "htx_live";
         else klines = [];
       } catch {
         klines = [];
@@ -96,7 +101,27 @@ export default function App() {
       }
 
       const riskReport = explainRisk(strategy, backtest);
-      const proof = await generateProof(strategy, backtest, executionLogs);
+      let nextExecutionLogs = executionLogs;
+      let nextProof = await generateProof(strategy, backtest, executionLogs);
+      let nextExecutionSource = "local_preview";
+
+      try {
+        const paperResult = await runHtxPaperExecution(strategy, 30);
+        nextExecutionLogs = paperResult.executionLogs;
+        nextExecutionSource = `${paperResult.engine}:${paperResult.source}`;
+        setExecutionSource(nextExecutionSource);
+      } catch (runError) {
+        const message = runError instanceof Error ? runError.message : String(runError);
+        setStatusMessage(`HTX paper execution unavailable, using local preview: ${message}`);
+        setExecutionSource(nextExecutionSource);
+      }
+
+      try {
+        nextProof = await generateBackendProof(strategy, backtest, nextExecutionLogs, "v1");
+      } catch (proofError) {
+        const message = proofError instanceof Error ? proofError.message : String(proofError);
+        setStatusMessage(`Backend proof unavailable, using local proof preview: ${message}`);
+      }
 
       setResult({
         input: strategyText,
@@ -104,10 +129,10 @@ export default function App() {
         market: { symbol: strategy.symbol, timeframe: strategy.timeframe, source: dataSource },
         backtest,
         risk: riskReport,
-        executionLogs,
-        proof,
+        executionLogs: nextExecutionLogs,
+        proof: nextProof,
         hummingbot: controller,
-        engine: { name: hbHealth.reachable ? "hummingbot" : "local" },
+        engine: { name: "htx_paper" },
         paperTradeDeployable: riskReport.executionRecommendation !== "do_not_execute_live",
       });
     } catch (err) {
@@ -152,7 +177,7 @@ export default function App() {
   const controller = result?.hummingbot ?? null;
   const dataSource = result?.backtest?.dataSource ?? "";
   const marketMeta = result ? `${result.strategy.symbol} · ${result.strategy.timeframe}` : "";
-  const engineText = result?.engine?.name ?? (hbHealth.reachable ? "hummingbot" : "local");
+  const engineText = result?.engine?.name ?? "htx_paper";
 
   const runTone: Tone = running
     ? "warn"
@@ -169,7 +194,7 @@ export default function App() {
         ? "complete"
         : "sample";
 
-  const engineTone: Tone = engineText === "hummingbot" ? "ok" : "warn";
+  const engineTone: Tone = engineText === "htx_paper" ? "ok" : "warn";
 
   return (
     <main className="app-shell">
@@ -194,6 +219,24 @@ export default function App() {
           runText={runText}
         />
         <div className="main-panel">
+          <article className="info-panel">
+            <div className="panel-head tight">
+              <h2>Execution Workflow</h2>
+              <span className="mono-chip">{executionSource}</span>
+            </div>
+            <p className="risk-summary">HTX market-data backed strategy workflow</p>
+            <dl className="hash-list">
+              <div>
+                <dt>Execution</dt>
+                <dd>HTX paper execution</dd>
+              </div>
+              <div>
+                <dt>Order Safety</dt>
+                <dd>No real HTX order was sent</dd>
+              </div>
+            </dl>
+            {statusMessage ? <div className="error-box">{statusMessage}</div> : null}
+          </article>
           <MetricsGrid backtest={backtest} />
           <EquityChart
             equityCurve={backtest?.equityCurve ?? []}

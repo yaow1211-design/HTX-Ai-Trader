@@ -18,7 +18,7 @@ export function explainRisk(strategy: Strategy, backtest: BacktestResult): RiskR
   }
   if (backtest.totalReturnPercent < backtest.buyHoldReturnPercent) {
     warnings.push("The strategy underperformed buy-and-hold over this sample.");
-    suggestions.push("Compare with V2 parameters before simulated execution.");
+    suggestions.push("Compare with V2 parameters before HTX paper execution.");
   }
 
   if (!warnings.length) warnings.push("No hard risk breach was detected in this backtest sample.");

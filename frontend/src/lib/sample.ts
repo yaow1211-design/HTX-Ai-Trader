@@ -76,7 +76,7 @@ export const sampleResult: DemoResult = {
     unsuitableMarket:
       "Fast one-way crashes, thin liquidity, or strong trend markets without pullbacks.",
     keyRisks: ["The strategy underperformed buy-and-hold over this sample."],
-    suggestions: ["Compare with V2 parameters before simulated execution."],
+    suggestions: ["Compare with V2 parameters before HTX paper execution."],
     executionRecommendation: "suitable_for_demo_simulation",
   },
   executionLogs: [
@@ -87,7 +87,7 @@ export const sampleResult: DemoResult = {
       symbol: "BTC/USDT",
       price: 30050,
       quantity: 0.00998336,
-      message: "Simulated entry order created. No real exchange order was sent.",
+      message: "HTX paper execution entry created. No real HTX order was sent.",
     },
     {
       timestamp: "2026-06-10T00:00:00Z",
@@ -96,7 +96,7 @@ export const sampleResult: DemoResult = {
       symbol: "BTC/USDT",
       price: 30050,
       quantity: 0.00998336,
-      message: "Simulated order filled at sample market close price.",
+      message: "HTX paper execution filled at sample market close price.",
     },
     {
       timestamp: "2026-06-10T05:00:00Z",
@@ -105,7 +105,7 @@ export const sampleResult: DemoResult = {
       symbol: "BTC/USDT",
       price: 29148.5,
       quantity: 0.00998336,
-      message: "Simulated stop loss triggered.",
+      message: "HTX paper execution stop loss triggered.",
     },
   ],
   proof: {
