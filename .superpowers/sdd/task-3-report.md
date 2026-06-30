@@ -23,3 +23,8 @@ Added a frontend backend client for HTX paper execution and shared proof generat
 
 - `cd frontend && npx tsc --noEmit` could not complete in this sandbox because `npx` attempted to reach `registry.npmjs.org`, which is blocked here.
 - The workspace does not currently have a local `frontend/node_modules/.bin/tsc`, so I could not run an offline TypeScript check.
+
+## Fix Report
+
+- Removed the duplicate `BackendProofRecord` export and now return `ProofRecord` from `generateBackendProof` so the frontend keeps one proof contract.
+- Updated `postJson` to surface plain-text response bodies from failed backend calls before falling back to `HTTP <status>`.

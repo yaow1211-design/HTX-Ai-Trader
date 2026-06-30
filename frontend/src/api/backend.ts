@@ -1,9 +1,9 @@
 import type {
   BacktestResult,
-  BackendProofRecord,
   ExecutionLog,
   HtxPaperExecutionResult,
   Strategy,
+  ProofRecord,
 } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
@@ -25,9 +25,11 @@ async function postJson<T>(path: string, body: unknown): Promise<T> {
   }
   if (!response.ok) {
     const detail =
-      payload && typeof payload === "object" && "detail" in payload
-        ? String((payload as { detail?: unknown }).detail)
-        : `HTTP ${response.status}`;
+      typeof payload === "string"
+        ? payload
+        : payload && typeof payload === "object" && "detail" in payload
+          ? String((payload as { detail?: unknown }).detail)
+          : text || `HTTP ${response.status}`;
     throw new Error(`${path} failed: ${detail}`);
   }
   return payload as T;
@@ -45,8 +47,8 @@ export async function generateBackendProof(
   backtest: BacktestResult,
   executionLogs: ExecutionLog[],
   version = "v1",
-): Promise<BackendProofRecord> {
-  return postJson<BackendProofRecord>("/api/proof/hash", {
+): Promise<ProofRecord> {
+  return postJson<ProofRecord>("/api/proof/hash", {
     strategy,
     backtest,
     executionLogs,
