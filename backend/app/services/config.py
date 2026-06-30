@@ -2,11 +2,7 @@
 import os
 from pathlib import Path
 
-try:
-    from dotenv import load_dotenv
-except ImportError:  # pragma: no cover - keeps tests runnable without optional dependency
-    def load_dotenv(*args, **kwargs):
-        return False
+from dotenv import load_dotenv
 
 _dotenv_path = Path(__file__).resolve().parent.parent.parent / ".env"
 if _dotenv_path.exists():
