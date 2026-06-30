@@ -50,7 +50,7 @@ Many crypto traders can describe strategy ideas in natural language, but they ca
 - Backtest those rules against historical market data.
 - Compare strategy results with buy-and-hold.
 - Understand drawdown and position-size risk.
-- Simulate order lifecycle before using real funds.
+- Run HTX paper execution lifecycle before using real funds.
 - Prove that a strategy version or backtest result was not modified after the fact.
 
 General chat tools can explain concepts, but they usually do not produce a complete, reproducible trading workflow. Traditional quant tools are powerful, but are difficult for non-technical users.
@@ -95,7 +95,7 @@ Supported demo timeframe:
 5. System runs deterministic backtest.
 6. System displays total return, buy-and-hold return, win rate, max drawdown, trade count, and equity curve.
 7. System explains key risks and parameter suggestions.
-8. System simulates order creation, fill, and exit.
+8. System runs HTX paper order creation, fill, and exit.
 9. System generates strategy, backtest, execution log, and combined proof hashes.
 
 ## Functional Requirements
@@ -124,12 +124,12 @@ Supported demo timeframe:
 ### Risk Explanation
 
 - Explain drawdown, underperformance, trade count, and position-size concerns.
-- Recommend simulation, parameter change, or avoiding live execution based on score.
+- Recommend HTX paper execution validation, parameter change, or avoiding live execution based on score.
 - Avoid profit-promise language.
 
 ### HTX Paper Execution
 
-- Create mock order logs.
+- Create HTX paper execution logs.
 - Model fills and exits.
 - Clearly state that no real HTX order was sent and no funds are custodied.
 

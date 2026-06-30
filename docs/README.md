@@ -14,7 +14,7 @@ The repository is organized so each member can find the documents that match the
 | `engineering/` | Engineering Lead | Git workflow, coding rules, task ownership, review checklist |
 | `frontend/` | Frontend Lead | UI structure, interaction states, dashboard panels, visual cleanup notes |
 | `backend/` | Backend / Infra Lead | API contracts, service layout, data models, integration notes |
-| `trading-engine/` | Trading Engine / Strategy Lead | Strategy DSL, backtest rules, fee model, simulation ledger |
+| `trading-engine/` | Trading Engine / Strategy Lead | Strategy DSL, backtest rules, fee model, HTX paper execution ledger |
 | `web3/` | Web3 / Proof Lead | Hash proof, version records, testnet contract plan, future ZK notes |
 | `qa-demo/` | QA / Demo Lead | Test cases, demo mode, sample data, acceptance checklist |
 | `pitch/` | Pitch Lead | Roadshow script, deck outline, judge-facing story |

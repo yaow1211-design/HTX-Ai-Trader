@@ -36,10 +36,10 @@ Many crypto trading users can describe a strategy in plain language, but they ca
 - Convert the idea into executable strategy rules.
 - Validate the idea against historical market data.
 - Understand drawdown, risk exposure, position sizing, and failure cases.
-- Simulate an order lifecycle before touching real funds.
+- Run HTX paper execution before touching real funds.
 - Prove that a strategy version, backtest result, or execution log has not been modified.
 
-Traditional quant tools are powerful but difficult for non-technical users. General AI chat tools can explain ideas, but they usually do not provide an end-to-end workflow from strategy generation to backtesting, execution simulation, and verifiable records.
+Traditional quant tools are powerful but difficult for non-technical users. General AI chat tools can explain ideas, but they usually do not provide an end-to-end workflow from strategy generation to backtesting, HTX paper execution, and verifiable records.
 
 ProfitPrince closes this gap for HTX users.
 
@@ -178,8 +178,8 @@ The MVP uses HTX market-data backed paper execution by default. It does not cust
 
 The HTX paper execution module supports:
 
-- Mock order creation.
-- Mock fills.
+- HTX paper order creation.
+- HTX paper fills.
 - Position state.
 - Take-profit trigger.
 - Stop-loss trigger.
@@ -211,7 +211,7 @@ The proof module generates hashes for:
 - Backtest result.
 - HTX paper execution log.
 
-MVP can display local hashes and simulated on-chain records. The P1 version can write these hashes to a testnet smart contract.
+MVP can display local hashes and proof records. The P1 version can write these hashes to a testnet smart contract.
 
 The purpose is to prove that a strategy version, backtest result, and execution log are traceable and tamper-evident.
 
@@ -264,7 +264,7 @@ flowchart LR
   API --> MKT[HTX Market Data Adapter]
   API --> BT[Backtesting Engine]
   API --> RISK[AI Risk Agent]
-  API --> SIM[Simulated Trading Engine]
+  API --> SIM[HTX Paper Execution Engine]
   API --> PROOF[Proof / Hash Module]
   MKT --> DATA[(K-line Data Cache)]
   BT --> DATA
@@ -307,7 +307,8 @@ Web3:
 | GET | `/api/market/klines` | Symbol, timeframe, limit | K-line array, data source, updated time |
 | POST | `/api/backtest/run` | Strategy JSON, fee config, market data | Return, win rate, drawdown, trades, equity curve |
 | POST | `/api/risk/explain` | Strategy JSON, backtest result, market state | Risk score, explanation, optimization suggestions |
-| POST | `/api/trade/simulate` | Strategy JSON, market state, capital config | Mock orders, position, execution logs |
+| POST | `/api/trade/htx-paper` | Strategy JSON, market state, capital config | HTX paper orders, position, execution logs |
+| POST | `/api/trade/simulate` | Strategy JSON, market state, capital config | Legacy/local preview execution logs |
 | POST | `/api/proof/hash` | Strategy, backtest, execution logs | Hashes, version number, optional tx hash |
 
 ---
