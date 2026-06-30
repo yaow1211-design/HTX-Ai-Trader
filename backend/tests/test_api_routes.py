@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.models.market import Kline
 from app.services.htx_market import load_sample_klines
 
 
@@ -112,3 +113,37 @@ def test_market_route_returns_metadata(monkeypatch):
     assert payload["source"] == "htx_cached"
     assert payload["metadata"] == metadata
     assert payload["klines"]
+
+
+def test_htx_paper_trade_endpoint_uses_htx_market_source(monkeypatch):
+    from app.services import htx_market
+
+    strategy = {
+        "symbol": "BTC/USDT",
+        "timeframe": "1h",
+        "capital": 1000,
+        "entry": {"type": "price_drop", "dropPercent": 5},
+        "exit": {"takeProfitPercent": 10, "stopLossPercent": 3},
+        "risk": {"maxDrawdownPercent": 5, "positionSizePercent": 30, "riskLevel": "medium"},
+    }
+    market = {
+        "symbol": "BTC/USDT",
+        "timeframe": "1h",
+        "source": "htx_live",
+        "metadata": {"endpoint": "https://api.htx.com/market/history/kline"},
+        "klines": [
+            Kline(timestamp="1", open=99, high=101, low=98, close=100, volume=10),
+            Kline(timestamp="2", open=100, high=112, low=99, close=111, volume=10),
+        ],
+    }
+    monkeypatch.setattr(htx_market, "get_klines_with_fine", lambda symbol, timeframe, limit: market)
+
+    response = client.post("/api/trade/htx-paper", json={"strategy": strategy, "limit": 30})
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["engine"] == "htx_paper"
+    assert payload["source"] == "htx_live"
+    assert payload["paperMode"] is True
+    assert payload["executionLogs"][-1]["event"] == "paper_take_profit_triggered"
+    assert "No real HTX order was sent" in payload["executionLogs"][0]["message"]
