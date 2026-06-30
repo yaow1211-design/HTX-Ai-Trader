@@ -55,3 +55,13 @@ npm run dev
 ```
 
 Open `http://127.0.0.1:5173`.
+
+## Final HTX API Demo Acceptance
+
+- [x] Backend test suite passed.
+- [x] Frontend TypeScript check passed.
+- [x] Frontend production build passed.
+- [x] `/api/trade/htx-paper` returned `engine: "htx_paper"`.
+- [ ] Execution logs displayed `No real HTX order was sent`.
+- [x] Proof hash changed when execution logs changed.
+- [x] Demo script uses HTX API as the mainline and does not use the legacy exchange path as the final story.
