@@ -71,9 +71,9 @@ The cache directory is runtime state and is intentionally gitignored. The commit
 
 When the API returns `source: "htx_cached"`, the frontend displays the cached data age as `Last HTX snapshot: YYYY-MM-DD HH:mm UTC`.
 
-## Simulated Execution Boundary
+## HTX Paper Execution Boundary
 
-The MVP paper execution flow remains safety-bounded:
+The MVP HTX paper execution flow remains safety-bounded:
 
 - Order created.
 - Order filled.
@@ -81,7 +81,7 @@ The MVP paper execution flow remains safety-bounded:
 - Stop-loss triggered.
 - Manual stop.
 
-No real order is sent to HTX in the MVP. This is a deliberate safety boundary for hackathon demonstration and compliance.
+No real HTX order is sent in the MVP. This is a deliberate safety boundary for hackathon demonstration and compliance.
 
 ## Future HTX API Extension
 

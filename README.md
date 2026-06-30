@@ -2,7 +2,7 @@
 
 ## AI Self-Evolving Trading Strategy Agent for HTX
 
-ProfitPrince 是一个面向 HTX 生态交易用户的 AI 自进化交易策略 Agent。用户可以用自然语言描述交易想法，系统将其解析为结构化策略，基于 HTX 行情数据进行历史回测，由 AI 解释风险并给出优化建议，再通过模拟交易执行策略，并将策略版本、回测结果与执行日志生成可验证 hash。
+ProfitPrince 是一个面向 HTX 生态交易用户的 AI 自进化交易策略 Agent。用户可以用自然语言描述交易想法，系统将其解析为结构化策略，基于 HTX 行情数据进行历史回测，由 AI 解释风险并给出优化建议，再通过 HTX paper execution 执行策略，并将策略版本、回测结果与执行日志生成可验证 hash。
 
 本项目不承诺收益，不做黑箱喊单，也不提供收益承诺。ProfitPrince 的目标是帮助用户把交易想法转化为可验证、可风控、可迭代的策略工作流。
 
@@ -200,7 +200,7 @@ Key panels:
 - Return, win rate, drawdown, and trade count.
 - Risk level.
 - Strategy version history.
-- Simulated order log.
+- HTX paper execution order log.
 - Strategy / backtest / execution hashes.
 
 ### 7. Web3 Proof Module

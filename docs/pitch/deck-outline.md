@@ -110,7 +110,7 @@ High-level modules:
 - Market adapter.
 - Backtest engine.
 - Risk explainer.
-- Simulator.
+- HTX paper execution module.
 - Proof hasher.
 - Run artifacts.
 
