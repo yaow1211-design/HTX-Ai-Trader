@@ -165,3 +165,19 @@ export interface HbAuthSettings {
   user: string;
   password: string;
 }
+
+export interface HtxPaperExecutionResult {
+  engine: "htx_paper";
+  source: string;
+  paperMode: true;
+  executionLogs: ExecutionLog[];
+}
+
+export interface BackendProofRecord {
+  version: string;
+  timestamp: string;
+  strategyHash: string;
+  backtestHash: string;
+  executionLogHash: string;
+  combinedHash: string;
+}
