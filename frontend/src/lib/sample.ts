@@ -87,7 +87,7 @@ export const sampleResult: DemoResult = {
       symbol: "BTC/USDT",
       price: 30050,
       quantity: 0.00998336,
-      message: "HTX paper execution entry created. No real HTX order was sent.",
+      message: "HTX paper execution entry created. Paper-only simulation, no exchange order was sent.",
     },
     {
       timestamp: "2026-06-10T00:00:00Z",

@@ -1,6 +1,6 @@
 import type { ControllerConfig, Strategy } from "../types";
 
-const DEFAULT_EXCHANGE = "binance";
+const DEFAULT_EXCHANGE = "htx";
 const DEFAULT_LEVERAGE = 1;
 
 const RISK_LEVELS: Record<string, string[]> = {

@@ -12,7 +12,7 @@ Output ONLY strict JSON matching this shape:
 
 Supported controllers and their config schemas:
 1) market_making.pmm_simple (keywords: 做市/spread/market making/pmm)
-   config: exchange(str, default binance), trading_pair(str "BTC-USDT"),
+   config: exchange(str, default htx), trading_pair(str "BTC-USDT"),
    buy_spread(decimal, 0.005=0.5%), sell_spread(decimal), order_amount_usd(number),
    leverage(int, 1), stop_loss(decimal, 0.03=3%), take_profit(decimal),
    time_limit(int seconds), cooldown_time(int seconds)
@@ -29,7 +29,7 @@ Supported controllers and their config schemas:
 Rules:
 - Percent values in user prompt (e.g. 3%) MUST be converted to decimals (0.03).
 - trading_pair uses dash format (BTC-USDT), never slash.
-- exchange default "binance", leverage default 1.
+- exchange default "htx", leverage default 1.
 - If no clear keyword matches, choose directional_trading.bollinger_v1 and add
   warning "unsupported_scenario_default_bollinger".
 - Do not output any text outside the JSON object.`;

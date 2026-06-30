@@ -76,3 +76,10 @@ Result:
 
 - I could not complete the requested TypeScript/build verification offline because this worktree does not have frontend dependencies installed and network access to npm is unavailable.
 - There is no `htx_cached` path surfaced by the frontend-only candle fetch call; the explicit `htx_live -> htx_cached -> local_sample` fallback remains a backend contract for HTX-backed routes, including the new `/api/trade/htx-paper` execution path.
+
+## Review fix follow-up
+
+- Switched rule-based and LLM controller defaults from `binance` to `htx`, and normalized final-demo controller exchanges in `App.tsx` so the final demo path no longer prefers a Binance-configured exchange.
+- Moved local proof fallback generation to the backend-proof failure path so the fallback hash is recomputed from the final displayed execution logs, including successful HTX paper execution logs.
+- Updated execution labels in `App.tsx` and `OrdersTable.tsx` so local fallback is shown as `local preview`, not `HTX paper execution`.
+- Changed fallback status handling in `App.tsx` from a single overwritten string to an accumulated message list so execution and proof fallback notices are both preserved.
