@@ -140,3 +140,28 @@ def test_health_returns_true_when_reachable(monkeypatch):
     result = hb_facade.health()
     assert result["reachable"] is True
     assert result["engine"] == "hummingbot"
+
+
+def test_htx_connector_status_detects_huobi_or_htx(monkeypatch):
+    class FakeClient:
+        def is_reachable(self):
+            return True
+
+        def list_connectors(self):
+            return [
+                {"name": "binance"},
+                {"name": "huobi"},
+            ]
+
+    monkeypatch.setattr(hb_facade, "_client", lambda: FakeClient())
+    monkeypatch.setattr(hb_facade, "_hb_enabled", lambda: True)
+
+    status = hb_facade.get_htx_connector_status()
+
+    assert status == {
+        "reachable": True,
+        "supported": True,
+        "connector": "huobi",
+        "paperTradeP1": True,
+        "message": "Hummingbot HTX/Huobi connector is available for P1 paper-trade validation.",
+    }

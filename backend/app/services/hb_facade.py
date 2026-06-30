@@ -113,6 +113,58 @@ def health() -> Dict[str, Any]:
     return {"reachable": bool(reachable), "engine": "hummingbot" if reachable else "local"}
 
 
+def get_htx_connector_status() -> Dict[str, Any]:
+    if not _hb_enabled():
+        return {
+            "reachable": False,
+            "supported": False,
+            "connector": "",
+            "paperTradeP1": False,
+            "message": "Hummingbot is disabled; use HTX paper execution adapter for P0.",
+        }
+    try:
+        client = _client()
+        if not client.is_reachable():
+            return {
+                "reachable": False,
+                "supported": False,
+                "connector": "",
+                "paperTradeP1": False,
+                "message": "Hummingbot API is unreachable; use HTX paper execution adapter for P0.",
+            }
+        connectors = client.list_connectors()
+        names = []
+        for item in connectors:
+            if isinstance(item, dict):
+                names.append(str(item.get("name", "")).lower())
+            else:
+                names.append(str(item).lower())
+        for candidate in ("htx", "huobi"):
+            if candidate in names:
+                return {
+                    "reachable": True,
+                    "supported": True,
+                    "connector": candidate,
+                    "paperTradeP1": True,
+                    "message": "Hummingbot HTX/Huobi connector is available for P1 paper-trade validation.",
+                }
+        return {
+            "reachable": True,
+            "supported": False,
+            "connector": "",
+            "paperTradeP1": False,
+            "message": "Hummingbot HTX/Huobi connector is not available; use HTX paper execution adapter for P0.",
+        }
+    except Exception as exc:
+        return {
+            "reachable": False,
+            "supported": False,
+            "connector": "",
+            "paperTradeP1": False,
+            "message": f"Hummingbot connector probe failed: {exc}",
+        }
+
+
 def get_klines(symbol: str, timeframe: str = "1h", limit: int = 120) -> Dict[str, Any]:
     if _hb_enabled():
         try:

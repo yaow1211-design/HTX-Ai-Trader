@@ -2,7 +2,11 @@
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ModuleNotFoundError:
+    def load_dotenv(*args, **kwargs):  # type: ignore[no-redef]
+        return False
 
 _dotenv_path = Path(__file__).resolve().parent.parent.parent / ".env"
 if _dotenv_path.exists():

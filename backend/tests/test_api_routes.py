@@ -26,6 +26,25 @@ def test_health_route_returns_service_status():
     assert response.json() == {"status": "ok", "service": "htx-ai-trader"}
 
 
+def test_hb_htx_connector_route_returns_probe_status(monkeypatch):
+    monkeypatch.setattr(
+        "app.api.hb.hb_facade.get_htx_connector_status",
+        lambda: {
+            "reachable": True,
+            "supported": True,
+            "connector": "huobi",
+            "paperTradeP1": True,
+            "message": "Hummingbot HTX/Huobi connector is available for P1 paper-trade validation.",
+        },
+    )
+
+    response = client.get("/api/hb/htx-connector")
+
+    assert response.status_code == 200
+    assert response.json()["connector"] == "huobi"
+    assert response.json()["paperTradeP1"] is True
+
+
 def test_strategy_parse_route_returns_strategy_json():
     response = client.post(
         "/api/strategy/parse",
