@@ -107,15 +107,16 @@ export default function App() {
       }
 
       const cfg = controller.config as Record<string, unknown>;
-      const exchange = normalizeDemoExchange(cfg.exchange);
+      const exchange = normalizeDemoExchange(cfg.exchange ?? cfg.candles_exchange);
       const tradingPair = String(cfg.trading_pair ?? strategy.symbol.replace("/", "-"));
       const interval = String(cfg.candles_interval ?? strategy.timeframe);
 
       let klines: Kline[] = [];
       let dataSource = "local_sample";
       try {
-        klines = await fetchCandles(exchange, tradingPair, interval, 120);
-        if (klines.length >= 2) dataSource = "htx_live";
+        const fetched = await fetchCandles(exchange, tradingPair, interval, 120);
+        klines = fetched.klines;
+        if (klines.length >= 2) dataSource = fetched.source;
         else klines = [];
       } catch {
         klines = [];
@@ -301,7 +302,7 @@ export default function App() {
             <ProofPanel proof={proof} />
           </div>
           <OrdersTable logs={executionLogs} executionSource={executionSource} />
-          <HbControllerPanel controller={controller} />
+          <HbControllerPanel controller={controller} hbReachable={hbHealth.reachable} />
           <HbBotPanel bot={bot} controller={controller} hbReachable={hbHealth.reachable} />
           <HbApiDebugPanel />
         </div>
