@@ -30,7 +30,7 @@ def test_rule_mapper_pmm_simple_on_market_making_keywords():
     assert result["generatedBy"] == "rules"
     cfg = result["config"]
     assert cfg["trading_pair"] == "BTC-USDT"
-    assert cfg["exchange"] == "binance"
+    assert cfg["exchange"] == "htx"
     assert cfg["stop_loss"] == 0.03
     assert cfg["leverage"] == 1
     assert cfg["order_amount_usd"] == 1000.0
@@ -59,6 +59,8 @@ def test_rule_mapper_default_bollinger_with_warnings():
     assert result["controllerName"] == "bollinger_v1"
     assert result["generatedBy"] == "rules"
     assert "unsupported_scenario_default_bollinger" in result["warnings"]
+    assert result["config"]["exchange"] == "htx"
+    assert result["config"]["candles_exchange"] == "htx"
 
 
 @pytest.mark.skipif(not _openai_available, reason="openai package not installed")
@@ -71,7 +73,7 @@ def test_llm_channel_used_when_configured(monkeypatch):
         "controllerType": "directional_trading",
         "controllerName": "bollinger_v1",
         "config": {
-            "exchange": "binance",
+            "exchange": "htx",
             "trading_pair": "BTC-USDT",
             "leverage": 1,
             "stop_loss": 0.03,

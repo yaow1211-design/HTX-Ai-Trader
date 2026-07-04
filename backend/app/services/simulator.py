@@ -33,7 +33,7 @@ def simulate_trade(
             symbol=strategy.symbol,
             price=round(entry_price, 8),
             quantity=round(quantity, 8),
-            message="Simulated entry order created. No real exchange order was sent.",
+            message="Local preview entry order created. No real HTX order was sent.",
         )
     )
     logs.append(
@@ -44,7 +44,7 @@ def simulate_trade(
             symbol=strategy.symbol,
             price=round(entry_price, 8),
             quantity=round(quantity, 8),
-            message="Simulated order filled at sample market close price.",
+            message="Local preview order filled at sample market close price. No real HTX order was sent.",
         )
     )
 
@@ -63,7 +63,7 @@ def simulate_trade(
                             symbol=strategy.symbol,
                             price=round(stop_price, 8),
                             quantity=round(quantity, 8),
-                            message="Simulated stop loss triggered via sub-candle resolution.",
+                            message="Local preview stop loss triggered via sub-candle resolution. No real HTX order was sent.",
                         )
                     )
                     return logs
@@ -76,7 +76,7 @@ def simulate_trade(
                             symbol=strategy.symbol,
                             price=round(take_price, 8),
                             quantity=round(quantity, 8),
-                            message="Simulated take profit triggered via sub-candle resolution.",
+                            message="Local preview take profit triggered via sub-candle resolution. No real HTX order was sent.",
                         )
                     )
                     return logs
@@ -90,7 +90,7 @@ def simulate_trade(
                         symbol=strategy.symbol,
                         price=round(stop_price, 8),
                         quantity=round(quantity, 8),
-                        message="Simulated stop loss triggered.",
+                        message="Local preview stop loss triggered. No real HTX order was sent.",
                     )
                 )
                 return logs
@@ -103,7 +103,7 @@ def simulate_trade(
                         symbol=strategy.symbol,
                         price=round(take_price, 8),
                         quantity=round(quantity, 8),
-                        message="Simulated take profit triggered.",
+                        message="Local preview take profit triggered. No real HTX order was sent.",
                     )
                 )
                 return logs
@@ -116,7 +116,7 @@ def simulate_trade(
             symbol=strategy.symbol,
             price=round(last.close, 8),
             quantity=round(quantity, 8),
-            message="Simulation ended at last available candle.",
+            message="Local preview execution ended at the last available candle. No real HTX order was sent.",
         )
     )
     return logs

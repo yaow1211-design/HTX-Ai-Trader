@@ -2,9 +2,9 @@
 
 ## AI Self-Evolving Trading Strategy Agent for HTX
 
-ProfitPrince 是一个面向 HTX 生态交易用户的 AI 自进化交易策略 Agent。用户可以用自然语言描述交易想法，系统将其解析为结构化策略，基于 HTX 行情数据进行历史回测，由 AI 解释风险并给出优化建议，再通过模拟交易执行策略，并将策略版本、回测结果与执行日志生成可验证 hash。
+ProfitPrince 是一个面向 HTX 生态交易用户的 AI 自进化交易策略 Agent。用户可以用自然语言描述交易想法，系统将其解析为结构化策略，基于 HTX 行情数据进行历史回测，由 AI 解释风险并给出优化建议，再通过 HTX paper execution 执行策略，并将策略版本、回测结果与执行日志生成可验证 hash。
 
-本项目不承诺收益，不提供稳赚策略，不做黑箱喊单。ProfitPrince 的目标是帮助用户把交易想法转化为可验证、可风控、可迭代的策略工作流。
+本项目不承诺收益，不做黑箱喊单，也不提供收益承诺。ProfitPrince 的目标是帮助用户把交易想法转化为可验证、可风控、可迭代的策略工作流。
 
 ---
 
@@ -17,7 +17,7 @@ ProfitPrince 是一个面向 HTX 生态交易用户的 AI 自进化交易策略 
 | Track | HTX Genesis Hackathon · AI × Web3 / Genesis |
 | Positioning | AI 策略生成 + HTX 行情/交易接入 + 回测风控 + 链上存证 |
 | Target Awards | Top 40, Best AI + Web3 Integration, Best Product Experience |
-| Demo Scope | Natural language strategy generation, backtesting, risk explanation, simulated execution, verifiable proof |
+| Demo Scope | Natural language strategy generation, backtesting, risk explanation, HTX paper execution, verifiable proof |
 | Version | V1.0 |
 | Date | 2026-06-16 |
 
@@ -25,7 +25,7 @@ ProfitPrince 是一个面向 HTX 生态交易用户的 AI 自进化交易策略 
 
 ## One-Liner
 
-ProfitPrince turns natural-language trading ideas into backtested, risk-aware, simulated, and verifiable strategy workflows for the HTX ecosystem.
+ProfitPrince turns natural-language trading ideas into backtested, risk-aware, HTX paper execution, and verifiable strategy workflows for the HTX ecosystem.
 
 ---
 
@@ -36,10 +36,10 @@ Many crypto trading users can describe a strategy in plain language, but they ca
 - Convert the idea into executable strategy rules.
 - Validate the idea against historical market data.
 - Understand drawdown, risk exposure, position sizing, and failure cases.
-- Simulate an order lifecycle before touching real funds.
+- Run HTX paper execution before touching real funds.
 - Prove that a strategy version, backtest result, or execution log has not been modified.
 
-Traditional quant tools are powerful but difficult for non-technical users. General AI chat tools can explain ideas, but they usually do not provide an end-to-end workflow from strategy generation to backtesting, execution simulation, and verifiable records.
+Traditional quant tools are powerful but difficult for non-technical users. General AI chat tools can explain ideas, but they usually do not provide an end-to-end workflow from strategy generation to backtesting, HTX paper execution, and verifiable records.
 
 ProfitPrince closes this gap for HTX users.
 
@@ -54,7 +54,7 @@ ProfitPrince provides a complete AI-assisted strategy workflow:
 3. The system loads HTX market data for supported trading pairs.
 4. The backtesting engine calculates return, win rate, max drawdown, trade count, and equity curve.
 5. The AI risk agent explains where the strategy works, where it fails, and how parameters can be improved.
-6. The simulated execution engine creates mock orders, positions, take-profit / stop-loss events, and logs.
+6. The HTX paper execution engine creates paper orders, positions, take-profit / stop-loss events, and logs.
 7. The proof module generates hashes for the strategy, backtest, and execution logs.
 
 This creates a workflow that is understandable to retail users, credible to technical judges, and extensible for the HTX ecosystem.
@@ -71,7 +71,7 @@ The MVP demo is designed to run in 3-5 minutes:
 | 2 | Enter natural-language strategy | Structured strategy JSON and explanation |
 | 3 | Run backtest | Return, win rate, max drawdown, trade count, equity curve |
 | 4 | Review AI risk analysis | Risk score, failure conditions, parameter suggestions |
-| 5 | Start simulated trading | Mock orders, position state, take-profit / stop-loss lifecycle |
+| 5 | Start HTX paper execution | Paper orders, position state, take-profit / stop-loss lifecycle |
 | 6 | Generate proof | Strategy hash, backtest hash, execution log hash |
 
 Example user input:
@@ -120,7 +120,7 @@ Supported parameters in the MVP:
 - Position sizing.
 - Risk preference and max drawdown threshold.
 
-The system avoids generating or displaying guaranteed-profit language.
+The system avoids generating or displaying profit-promises language.
 
 ### 2. HTX Market Data Adapter
 
@@ -172,14 +172,14 @@ The risk agent explains the strategy in plain language:
 
 If the backtest exceeds the user-defined risk threshold, the AI should recommend reducing position size, tightening stop loss, changing entry conditions, or avoiding execution.
 
-### 5. Simulated Trading Execution
+### 5. HTX Paper Execution
 
-The MVP uses simulated execution by default. It does not custody user funds and does not perform real-money trading.
+The MVP uses HTX market-data backed paper execution by default. It does not custody user funds and does not perform real-money trading.
 
-The simulation module supports:
+The HTX paper execution module supports:
 
-- Mock order creation.
-- Mock fills.
+- HTX paper order creation.
+- HTX paper fills.
 - Position state.
 - Take-profit trigger.
 - Stop-loss trigger.
@@ -200,7 +200,7 @@ Key panels:
 - Return, win rate, drawdown, and trade count.
 - Risk level.
 - Strategy version history.
-- Simulated order log.
+- HTX paper execution order log.
 - Strategy / backtest / execution hashes.
 
 ### 7. Web3 Proof Module
@@ -209,9 +209,9 @@ The proof module generates hashes for:
 
 - Strategy JSON.
 - Backtest result.
-- Simulated execution log.
+- HTX paper execution log.
 
-MVP can display local hashes and simulated on-chain records. The P1 version can write these hashes to a testnet smart contract.
+MVP can display local hashes and proof records. The P1 version can write these hashes to a testnet smart contract.
 
 The purpose is to prove that a strategy version, backtest result, and execution log are traceable and tamper-evident.
 
@@ -248,6 +248,7 @@ ProfitPrince is designed around HTX trading scenarios:
 - Future HTX trading API authorization.
 - Strategy templates for HTX active traders.
 - Potential $HTX utility for advanced strategies, subscriptions, publishing, and governance.
+- HTX paper execution is used for the MVP execution demo. No real HTX order was sent.
 
 ---
 
@@ -263,7 +264,7 @@ flowchart LR
   API --> MKT[HTX Market Data Adapter]
   API --> BT[Backtesting Engine]
   API --> RISK[AI Risk Agent]
-  API --> SIM[Simulated Trading Engine]
+  API --> SIM[HTX Paper Execution Engine]
   API --> PROOF[Proof / Hash Module]
   MKT --> DATA[(K-line Data Cache)]
   BT --> DATA
@@ -286,14 +287,14 @@ Backend:
 - HTX market adapter.
 - Backtesting engine.
 - Risk explanation module.
-- Simulated trading module.
+- HTX paper execution module.
 - Hash / proof service.
 - Hummingbot facade (optional, local engines as fallback).
 - AI strategy agent (rule-based + optional LLM for Hummingbot controller configs).
 
 Web3:
 
-- MVP: local hash and simulated chain record.
+- MVP: local hash and HTX paper execution record.
 - P1: testnet smart contract for strategy, backtest, and execution log hashes.
 
 ---
@@ -306,7 +307,8 @@ Web3:
 | GET | `/api/market/klines` | Symbol, timeframe, limit | K-line array, data source, updated time |
 | POST | `/api/backtest/run` | Strategy JSON, fee config, market data | Return, win rate, drawdown, trades, equity curve |
 | POST | `/api/risk/explain` | Strategy JSON, backtest result, market state | Risk score, explanation, optimization suggestions |
-| POST | `/api/trade/simulate` | Strategy JSON, market state, capital config | Mock orders, position, execution logs |
+| POST | `/api/trade/htx-paper` | Strategy JSON, market state, capital config | HTX paper orders, position, execution logs |
+| POST | `/api/trade/simulate` | Strategy JSON, market state, capital config | Legacy/local preview execution logs |
 | POST | `/api/proof/hash` | Strategy, backtest, execution logs | Hashes, version number, optional tx hash |
 
 ---
@@ -320,7 +322,7 @@ Web3:
 - Natural-language strategy parser.
 - Basic backtesting engine.
 - AI risk explanation.
-- Simulated trading lifecycle.
+- HTX paper order lifecycle.
 - Strategy performance dashboard.
 - Hash generation for strategy, backtest, and execution logs.
 
@@ -349,7 +351,7 @@ Web3:
 | D1 | Product positioning, PRD, demo story, frontend issue fixes | Runnable frontend and confirmed MVP scope |
 | D2-D3 | Backend skeleton, strategy JSON, market data adapter, fallback data | Frontend-backend integration |
 | D4-D5 | Backtesting engine, equity curve, risk explanation, strategy versions | Natural language to backtest loop |
-| D6 | Simulated trading, logs, dashboard, proof hashes | Complete MVP demo loop |
+| D6 | HTX paper execution, logs, dashboard, proof hashes | Complete MVP demo loop |
 | D7 | README, deployment docs, pitch deck, demo video | Submission-ready package |
 
 ---
@@ -359,7 +361,7 @@ Web3:
 | Member | Role | Responsibilities |
 | --- | --- | --- |
 | Product / Pitch Lead | Product, business, and presentation | Positioning, PRD, business model, pitch story, demo script |
-| Trading Engine Lead | Trading system and execution | Auto-trading framework, exchange API adapter, simulated trading flow |
+| Trading Engine Lead | Trading system and execution | Auto-trading framework, exchange API adapter, HTX paper execution flow |
 | Backend / Web3 / ZK Lead | Backend and proof layer | API architecture, proof module, strategy versions, ZK research |
 | Strategy / QA Lead | Strategy and testing | Trading rules, backtest validation, risk rules, test cases |
 | Backend / Infra Lead | Infrastructure | API service, database, deployment, logs, system stability |
@@ -388,12 +390,13 @@ Potential $HTX utility:
 
 ## Compliance and Safety Boundary
 
-ProfitPrince is designed as a strategy research, backtesting, risk explanation, and simulated execution tool.
+ProfitPrince is designed as a strategy research, backtesting, risk explanation, and HTX market-data backed paper execution tool.
 
 The project avoids:
 
-- Guaranteed-profit claims.
-- "Always win" or "risk-free" language.
+- Profit promises.
+- "Always win" language.
+- Claims that losses can be avoided.
 - Unverifiable win-rate claims.
 - Black-box trading signals without explanation.
 - Real-money custody in the MVP.
@@ -402,7 +405,7 @@ Recommended public wording:
 
 - AI-assisted strategy workflow.
 - Backtest validation.
-- Risk-aware simulation.
+- Risk-aware paper execution.
 - Verifiable strategy record.
 - HTX ecosystem trading strategy agent.
 
@@ -454,7 +457,7 @@ The frontend defaults to `http://127.0.0.1:8000` for the API.
 | 0:00-0:30 | Problem | Many traders have ideas but cannot code, backtest, or control risk. |
 | 0:30-1:10 | AI Strategy Generation | ProfitPrince converts plain language into a structured strategy. |
 | 1:10-2:00 | Backtesting | The strategy is tested on HTX market data with return, win rate, drawdown, and equity curve. |
-| 2:00-2:50 | Simulated Execution | The user starts a simulated HTX trading workflow with orders, positions, and logs. |
+| 2:00-2:50 | HTX Paper Execution | The user starts a HTX market-data backed paper workflow with orders, positions, and logs. |
 | 2:50-3:40 | Web3 Proof | Strategy, backtest, and execution logs are hashed for traceability. |
 | 3:40-4:30 | Ecosystem and Business | ProfitPrince can grow into an HTX-native strategy marketplace and risk-control layer. |
 
@@ -472,12 +475,12 @@ The frontend defaults to `http://127.0.0.1:8000` for the API.
 - [x] PRD / project documentation.
 - [x] Clear HTX integration explanation.
 - [x] Clear AI and Web3 contribution explanation.
-- [x] Compliance-safe wording with no guaranteed-return claims.
+- [x] Compliance-safe wording with no profit promises.
 
 ---
 
 ## Final Summary
 
-ProfitPrince transforms from a visual trading terminal into an HTX-native AI strategy agent. The MVP focuses on one credible loop: natural-language strategy input, AI parsing, HTX market backtesting, risk explanation, simulated execution, and verifiable proof.
+ProfitPrince transforms from a visual trading terminal into an HTX-native AI strategy agent. The MVP focuses on one credible loop: natural-language strategy input, AI parsing, HTX market backtesting, risk explanation, HTX paper execution, and verifiable proof.
 
 This direction is technically demonstrable, product-friendly, safer from a compliance perspective, and strongly aligned with the HTX Genesis Hackathon scoring criteria.

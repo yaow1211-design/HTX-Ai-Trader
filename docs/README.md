@@ -14,15 +14,15 @@ The repository is organized so each member can find the documents that match the
 | `engineering/` | Engineering Lead | Git workflow, coding rules, task ownership, review checklist |
 | `frontend/` | Frontend Lead | UI structure, interaction states, dashboard panels, visual cleanup notes |
 | `backend/` | Backend / Infra Lead | API contracts, service layout, data models, integration notes |
-| `trading-engine/` | Trading Engine / Strategy Lead | Strategy DSL, backtest rules, fee model, simulation ledger |
+| `trading-engine/` | Trading Engine / Strategy Lead | Strategy DSL, backtest rules, fee model, HTX paper execution ledger |
 | `web3/` | Web3 / Proof Lead | Hash proof, version records, testnet contract plan, future ZK notes |
 | `qa-demo/` | QA / Demo Lead | Test cases, demo mode, sample data, acceptance checklist |
 | `pitch/` | Pitch Lead | Roadshow script, deck outline, judge-facing story |
-| `htx-integration.md` | Backend / Product Lead | HTX market data, simulated execution boundary, future API path |
+| `htx-integration.md` | Backend / Product Lead | HTX market data, HTX paper execution boundary, future API path |
 
 ## Rules
 
 - Plans in `docs/plans/` are not implementation approval by themselves. Work starts only after the plan is approved.
-- Keep product claims compliance-safe: no guaranteed profit, no unverifiable win-rate claims, no "risk-free" wording.
+- Keep product claims compliance-safe: no profit promises, no unverifiable win-rate claims, no wording that implies losses can be avoided.
 - Prefer small documents with clear ownership over one giant shared file.
 - When a technical decision changes, update the relevant document before or with the code change.

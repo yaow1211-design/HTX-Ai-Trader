@@ -28,7 +28,7 @@ http://127.0.0.1:5173
 
 ### 0:00-0:30 Problem
 
-"Many crypto traders can describe an idea, but they cannot easily convert it into a strategy, backtest it, understand drawdown, simulate execution, and prove the result has not changed. ProfitPrince turns this into one workflow for the HTX ecosystem."
+"Many crypto traders can describe an idea, but they cannot easily convert it into a strategy, backtest it, understand drawdown, run HTX paper execution, and prove the result has not changed. ProfitPrince turns this into one workflow for the HTX ecosystem."
 
 ### 0:30-1:00 Strategy Prompt
 
@@ -57,7 +57,7 @@ Point to:
 
 Explain:
 
-"The schema is shared by parser, backtest, simulator, and proof. This keeps the workflow reproducible."
+"The schema is shared by parser, backtest, HTX paper execution, and proof. This keeps the workflow reproducible."
 
 ### 1:35-2:20 Backtest
 
@@ -89,17 +89,18 @@ Explain:
 
 "The risk agent does not invent performance numbers. It explains the backtest result, highlights underperformance or drawdown issues, and recommends parameter changes before execution."
 
-### 3:00-3:35 Simulated Orders
+### 3:00-3:35 HTX Paper Execution
 
 Point to:
 
-- Order created.
-- Order filled.
-- Stop-loss or take-profit trigger.
+- HTX paper order created.
+- HTX paper order filled.
+- Take-profit or stop-loss trigger.
+- “No real HTX order was sent” safety label.
 
 Explain:
 
-"The MVP uses simulated execution only. It does not custody funds or send real exchange orders."
+"The MVP uses HTX market-data backed paper execution. It shows how the strategy would move through an order lifecycle without custodying funds or sending live HTX orders."
 
 ### 3:35-4:15 Proof Hash
 

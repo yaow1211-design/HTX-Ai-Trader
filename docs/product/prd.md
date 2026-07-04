@@ -2,9 +2,9 @@
 
 ## Product Summary
 
-ProfitPrince is an HTX-native AI strategy workflow for crypto traders. It converts natural-language strategy ideas into structured rules, validates them with market-data backtests, explains risk, simulates execution, and produces tamper-evident proof hashes for strategy records.
+ProfitPrince is an HTX-native AI strategy workflow for crypto traders. It converts natural-language strategy ideas into structured rules, validates them with market-data backtests, explains risk, runs HTX paper execution, and produces tamper-evident proof hashes for strategy records.
 
-The MVP is intentionally scoped to a research and simulation workflow. It does not custody funds, does not place real exchange orders, and does not promise returns.
+The MVP is intentionally scoped to a research and HTX paper execution workflow. It does not custody funds, does not place real exchange orders, and does not promise returns.
 
 ## Target Users
 
@@ -50,7 +50,7 @@ Many crypto traders can describe strategy ideas in natural language, but they ca
 - Backtest those rules against historical market data.
 - Compare strategy results with buy-and-hold.
 - Understand drawdown and position-size risk.
-- Simulate order lifecycle before using real funds.
+- Run HTX paper execution lifecycle before using real funds.
 - Prove that a strategy version or backtest result was not modified after the fact.
 
 General chat tools can explain concepts, but they usually do not produce a complete, reproducible trading workflow. Traditional quant tools are powerful, but are difficult for non-technical users.
@@ -65,7 +65,7 @@ Natural-language strategy idea
 -> HTX market data request with cached snapshot and local fallback
 -> deterministic backtest
 -> AI/rule-based risk explanation
--> simulated execution ledger
+-> HTX paper execution ledger
 -> proof hash
 -> dashboard display
 ```
@@ -95,7 +95,7 @@ Supported demo timeframe:
 5. System runs deterministic backtest.
 6. System displays total return, buy-and-hold return, win rate, max drawdown, trade count, and equity curve.
 7. System explains key risks and parameter suggestions.
-8. System simulates order creation, fill, and exit.
+8. System runs HTX paper order creation, fill, and exit.
 9. System generates strategy, backtest, execution log, and combined proof hashes.
 
 ## Functional Requirements
@@ -124,14 +124,14 @@ Supported demo timeframe:
 ### Risk Explanation
 
 - Explain drawdown, underperformance, trade count, and position-size concerns.
-- Recommend simulation, parameter change, or avoiding live execution based on score.
-- Avoid guaranteed-return language.
+- Recommend HTX paper execution validation, parameter change, or avoiding live execution based on score.
+- Avoid profit-promise language.
 
-### Simulated Execution
+### HTX Paper Execution
 
-- Create mock order logs.
-- Simulate fills and exits.
-- Clearly state that no real exchange order was sent.
+- Create HTX paper execution logs.
+- Model fills and exits.
+- Clearly state that no real HTX order was sent and no funds are custodied.
 
 ### Proof
 
@@ -154,16 +154,16 @@ Supported demo timeframe:
 - Natural-language prompt generates strategy JSON.
 - Backtest metrics come from deterministic calculations.
 - UI displays data source and proof hashes.
-- No guaranteed-profit wording appears in the demo.
+- No profit-claim wording appears in the demo.
 - Repository contains clear run instructions and architecture docs.
 
 ## Compliance Boundary
 
-ProfitPrince is a strategy research, backtesting, risk explanation, and simulated execution tool. Public wording should use:
+ProfitPrince is a strategy research, backtesting, risk explanation, and HTX paper execution tool. Public wording should use:
 
 - AI-assisted strategy workflow.
 - Backtest validation.
-- Risk-aware simulation.
+- Risk-aware HTX paper execution.
 - Verifiable strategy record.
 
 Public wording must avoid:

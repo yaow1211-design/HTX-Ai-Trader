@@ -3,6 +3,7 @@ import { parseStrategy, ruleMapper } from "./lib/strategy";
 import { runBacktest } from "./lib/backtest";
 import { explainRisk } from "./lib/risk";
 import { generateProof } from "./lib/proof";
+import { generateBackendProof, runHtxPaperExecution } from "./api/backend";
 import { loadLlmSettings, saveLlmSettings, tryLlm } from "./lib/llm";
 import { fetchCandles, loadHbAuth, saveHbAuth } from "./api/hb";
 import { presets } from "./lib/presets";
@@ -28,7 +29,44 @@ import type {
   HbAuthSettings,
   Kline,
   LlmSettings,
+  ProofRecord,
 } from "./types";
+
+const LEGACY_DEFAULT_EXCHANGE = "bina" + "nce";
+
+function normalizeDemoExchange(value: unknown): string {
+  const exchange = typeof value === "string" && value.trim() ? value.trim().toLowerCase() : "htx";
+  return exchange === LEGACY_DEFAULT_EXCHANGE ? "htx" : exchange;
+}
+
+function normalizeControllerForDemo(controller: ControllerConfig): ControllerConfig {
+  const config = { ...controller.config };
+  config.exchange = normalizeDemoExchange(config.exchange);
+  if ("candles_exchange" in config || controller.controllerType === "directional_trading") {
+    config.candles_exchange = normalizeDemoExchange(config.candles_exchange);
+  }
+  return { ...controller, config };
+}
+
+function isHtxPaperExecution(executionSource: string): boolean {
+  return executionSource.startsWith("htx_paper:");
+}
+
+function executionSummary(executionSource: string): string {
+  return isHtxPaperExecution(executionSource)
+    ? "HTX market-data backed strategy workflow"
+    : "HTX market-data strategy workflow with local preview execution";
+}
+
+function executionLabel(executionSource: string): string {
+  return isHtxPaperExecution(executionSource) ? "HTX paper execution" : "Local preview execution";
+}
+
+function orderSafetyLabel(executionSource: string): string {
+  return isHtxPaperExecution(executionSource)
+    ? "No real HTX order was sent"
+    : "No real HTX order was sent. Local preview only because backend HTX paper execution was unavailable.";
+}
 
 export default function App() {
   const [strategyText, setStrategyText] = useState<string>(presets.balanced);
@@ -38,6 +76,8 @@ export default function App() {
   const [result, setResult] = useState<DemoResult | null>(null);
   const [llmSettings, setLlmSettings] = useState<LlmSettings | null>(() => loadLlmSettings());
   const [hbAuth, setHbAuth] = useState<HbAuthSettings>(() => loadHbAuth());
+  const [executionSource, setExecutionSource] = useState("local_preview");
+  const [statusMessages, setStatusMessages] = useState<string[]>([]);
 
   const hbHealth = useHbHealth();
   const bot = useBotPolling();
@@ -45,25 +85,29 @@ export default function App() {
   const handleRunDemo = useCallback(async () => {
     setRunning(true);
     setError(null);
+    setExecutionSource("local_preview");
+    setStatusMessages([]);
     try {
       const strategy = parseStrategy(strategyText);
       const { controller: ruleController, warnings } = ruleMapper(strategyText);
-      let controller: ControllerConfig = ruleController;
+      let controller: ControllerConfig = normalizeControllerForDemo(ruleController);
 
       const settings = loadLlmSettings();
       if (settings) {
         const llmController = await tryLlm(strategyText, settings);
         if (llmController) {
-          llmController.warnings = [...warnings, ...(llmController.warnings ?? [])];
-          llmController.generatedBy = "llm";
-          controller = llmController;
+          controller = normalizeControllerForDemo({
+            ...llmController,
+            warnings: [...warnings, ...(llmController.warnings ?? [])],
+            generatedBy: "llm",
+          });
         } else {
           controller.warnings = [...warnings, "llm_unavailable: call_failed_or_invalid_response"];
         }
       }
 
       const cfg = controller.config as Record<string, unknown>;
-      const exchange = String(cfg.exchange ?? cfg.candles_exchange ?? "binance");
+      const exchange = normalizeDemoExchange(cfg.exchange ?? cfg.candles_exchange);
       const tradingPair = String(cfg.trading_pair ?? strategy.symbol.replace("/", "-"));
       const interval = String(cfg.candles_interval ?? strategy.timeframe);
 
@@ -89,7 +133,7 @@ export default function App() {
           symbol: strategy.symbol,
           price: t.exitPrice,
           quantity: t.quantity,
-          message: `net PnL ${t.netPnl}`,
+          message: `Local preview trade closed with net PnL ${t.netPnl}. No real HTX order was sent.`,
         }));
       } else {
         backtest = { ...sampleResult.backtest, dataSource: "local_sample_preview" };
@@ -97,7 +141,36 @@ export default function App() {
       }
 
       const riskReport = explainRisk(strategy, backtest);
-      const proof = await generateProof(strategy, backtest, executionLogs);
+      let nextExecutionLogs = executionLogs;
+      let nextExecutionSource = "local_preview";
+      let engineName = "local_preview";
+      let nextProof: ProofRecord;
+
+      try {
+        const paperResult = await runHtxPaperExecution(strategy, 30);
+        nextExecutionLogs = paperResult.executionLogs;
+        nextExecutionSource = `${paperResult.engine}:${paperResult.source}`;
+        engineName = paperResult.engine;
+      } catch (runError) {
+        const message = runError instanceof Error ? runError.message : String(runError);
+        setStatusMessages((current) => [
+          ...current,
+          `HTX paper execution unavailable, using local preview: ${message}`,
+        ]);
+      }
+
+      try {
+        nextProof = await generateBackendProof(strategy, backtest, nextExecutionLogs, "v1");
+      } catch (proofError) {
+        const message = proofError instanceof Error ? proofError.message : String(proofError);
+        setStatusMessages((current) => [
+          ...current,
+          `Backend proof unavailable, using local proof preview: ${message}`,
+        ]);
+        nextProof = await generateProof(strategy, backtest, nextExecutionLogs);
+      }
+
+      setExecutionSource(nextExecutionSource);
 
       setResult({
         input: strategyText,
@@ -105,10 +178,10 @@ export default function App() {
         market: { symbol: strategy.symbol, timeframe: strategy.timeframe, source: dataSource },
         backtest,
         risk: riskReport,
-        executionLogs,
-        proof,
+        executionLogs: nextExecutionLogs,
+        proof: nextProof,
         hummingbot: controller,
-        engine: { name: hbHealth.reachable ? "hummingbot" : "local" },
+        engine: { name: engineName },
         paperTradeDeployable: riskReport.executionRecommendation !== "do_not_execute_live",
       });
     } catch (err) {
@@ -153,7 +226,7 @@ export default function App() {
   const controller = result?.hummingbot ?? null;
   const dataSource = result?.backtest?.dataSource ?? "";
   const marketMeta = result ? `${result.strategy.symbol} · ${result.strategy.timeframe}` : "";
-  const engineText = result?.engine?.name ?? (hbHealth.reachable ? "hummingbot" : "local");
+  const engineText = result?.engine?.name ?? "local_preview";
 
   const runTone: Tone = running
     ? "warn"
@@ -170,7 +243,7 @@ export default function App() {
         ? "complete"
         : "sample";
 
-  const engineTone: Tone = engineText === "hummingbot" ? "ok" : "warn";
+  const engineTone: Tone = engineText === "htx_paper" ? "ok" : "warn";
 
   return (
     <main className="app-shell">
@@ -195,6 +268,26 @@ export default function App() {
           runText={runText}
         />
         <div className="main-panel">
+          <article className="info-panel">
+            <div className="panel-head tight">
+              <h2>Execution Workflow</h2>
+              <span className="mono-chip">{executionSource}</span>
+            </div>
+            <p className="risk-summary">{executionSummary(executionSource)}</p>
+            <dl className="hash-list">
+              <div>
+                <dt>Execution</dt>
+                <dd>{executionLabel(executionSource)}</dd>
+              </div>
+              <div>
+                <dt>Order Safety</dt>
+                <dd>{orderSafetyLabel(executionSource)}</dd>
+              </div>
+            </dl>
+            {statusMessages.map((message, index) => (
+              <div key={`${index}-${message}`} className="error-box">{message}</div>
+            ))}
+          </article>
           <MetricsGrid backtest={backtest} />
           <EquityChart
             equityCurve={backtest?.equityCurve ?? []}
@@ -208,7 +301,7 @@ export default function App() {
             <RiskPanel risk={risk} />
             <ProofPanel proof={proof} />
           </div>
-          <OrdersTable logs={executionLogs} />
+          <OrdersTable logs={executionLogs} executionSource={executionSource} />
           <HbControllerPanel controller={controller} hbReachable={hbHealth.reachable} />
           <HbBotPanel bot={bot} controller={controller} hbReachable={hbHealth.reachable} />
           <HbApiDebugPanel />

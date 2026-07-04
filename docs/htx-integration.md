@@ -11,9 +11,28 @@ Implemented:
 - HTX market data source label.
 - Last-successful HTX snapshot fallback for demo stability.
 - Bundled local sample fallback when no live or cached data exists.
-- Simulated HTX order lifecycle.
+- HTX paper execution workflow.
 
-The MVP does not place real HTX orders.
+## HTX Paper Execution Boundary
+
+The final hackathon demo uses HTX public market data as the primary data source and runs a paper execution workflow from the same HTX-backed strategy state.
+
+P0 behavior:
+
+- Fetch BTC/USDT and ETH/USDT K-lines from HTX-compatible public market APIs.
+- Fall back from `htx_live` to `htx_cached` to `local_sample` when external APIs are unavailable.
+- Generate HTX paper execution logs from strategy rules and HTX-backed candles.
+- Display explicit safety copy: “No real HTX order was sent.”
+- Hash strategy, backtest result, and paper execution logs into a verifiable record.
+
+P0 does not:
+
+- Place live HTX orders.
+- Store exchange API keys in frontend code.
+- Custody user funds.
+- Promise returns.
+
+P1 can validate Hummingbot’s HTX/Huobi connector for paper trade. If that connector is unstable, the P0 HTX paper execution adapter remains the final demo path.
 
 ## Market Data Adapter
 
@@ -52,9 +71,9 @@ The cache directory is runtime state and is intentionally gitignored. The commit
 
 When the API returns `source: "htx_cached"`, the frontend displays the cached data age as `Last HTX snapshot: YYYY-MM-DD HH:mm UTC`.
 
-## Simulated Execution Boundary
+## HTX Paper Execution Boundary
 
-The MVP simulates order lifecycle events:
+The MVP HTX paper execution flow remains safety-bounded:
 
 - Order created.
 - Order filled.
@@ -62,7 +81,7 @@ The MVP simulates order lifecycle events:
 - Stop-loss triggered.
 - Manual stop.
 
-No real order is sent to HTX in the MVP. This is a deliberate safety boundary for hackathon demonstration and compliance.
+No real HTX order was sent in the MVP. This is a deliberate safety boundary for hackathon demonstration and compliance.
 
 ## Future HTX API Extension
 
@@ -71,13 +90,13 @@ P1 can add:
 - Read-only account import.
 - Imported historical trade analysis.
 - Paper-trading account abstraction.
-- Optional real HTX order placement only after explicit user authorization.
+- Optional live HTX order placement only after explicit user authorization.
 
 Suggested progression:
 
-1. Keep current simulated execution as default.
+1. Keep current HTX paper execution flow as the default demo path.
 2. Add read-only HTX account import.
-3. Add shadow account / paper execution.
+3. Validate Hummingbot's HTX/Huobi connector for paper trade.
 4. Add real order placement only behind a separate permission and risk gate.
 
 ## HTX Ecosystem Fit
@@ -86,7 +105,7 @@ ProfitPrince can support:
 
 - Strategy research for HTX users.
 - HTX pair-specific backtesting.
-- Risk-aware simulated execution.
+- Risk-aware HTX paper execution.
 - Verifiable strategy record history.
 - Future strategy marketplace tied to creator reputation.
 
@@ -95,7 +114,7 @@ ProfitPrince can support:
 Use:
 
 - "HTX market-data backed strategy workflow."
-- "Simulated HTX execution in MVP."
+- "HTX API-backed paper execution in MVP."
 - "Ready for HTX trading API integration."
 - "No custody and no real order placement in MVP."
 

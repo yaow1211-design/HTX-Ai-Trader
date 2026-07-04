@@ -30,7 +30,7 @@ Responsibilities:
 - Render strategy JSON.
 - Render backtest metrics and equity curve.
 - Render risk explanation.
-- Render simulated orders.
+- Render HTX paper execution logs.
 - Render proof hashes.
 - Hummingbot controller config and bot management panels.
 - Show sample fallback data on first load.
@@ -46,6 +46,7 @@ Routes:
 - `GET /api/market/klines`
 - `POST /api/backtest/run`
 - `POST /api/risk/explain`
+- `POST /api/trade/htx-paper`
 - `POST /api/trade/simulate`
 - `POST /api/proof/hash`
 - `POST /api/demo/run`
@@ -98,17 +99,26 @@ Responsibilities:
 
 - Score strategy risk from backtest metrics.
 - Explain drawdown, trade count, and benchmark underperformance.
-- Recommend simulation, parameter change, or avoiding live execution.
+- Recommend HTX paper execution, parameter change, or avoiding live execution.
 
-### Simulator
+### HTX Paper Execution Service
+
+Location: `backend/app/services/htx_paper_execution.py`
+
+Responsibilities:
+
+- Generate HTX paper execution logs from HTX-backed strategy state.
+- Resolve fill, take-profit, stop-loss, and manual-stop events.
+- Keep execution clearly separate from real trading.
+
+### Legacy Local Preview Simulator
 
 Location: `backend/app/services/simulator.py`
 
 Responsibilities:
 
-- Generate mock order lifecycle.
-- Simulate fill and exit events.
-- Keep execution clearly separate from real trading.
+- Generate local preview execution logs for fallback and internal routes.
+- Keep legacy preview behavior available without becoming the final demo mainline.
 
 ### Proof Hasher
 
@@ -126,10 +136,10 @@ Responsibilities:
 User prompt
 -> parse_strategy_text
 -> Strategy
--> get_klines
+-> get_klines_with_fine
 -> run_backtest
 -> explain_risk
--> simulate_trade
+-> run_htx_paper_execution
 -> generate_proof
 -> frontend dashboard
 ```
@@ -150,7 +160,7 @@ This keeps the demo usable even when external network access is unreliable.
 - No exchange API keys.
 - No custody.
 - No real-money order placement.
-- No guaranteed-return claims.
+- No profit promises.
 
 ## Current Limitations
 

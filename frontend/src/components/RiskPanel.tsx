@@ -1,6 +1,12 @@
 import { riskTone, statusClassName } from "../lib/format";
 import type { RiskReport } from "../types";
 
+const RECOMMENDATION_LABELS: Record<string, string> = {
+  htx_paper_only: "HTX paper execution only",
+  suitable_for_demo_htx_paper: "Suitable for demo HTX paper execution",
+  do_not_execute_live: "Do not execute live",
+};
+
 interface Props {
   risk: RiskReport | null;
 }
@@ -18,6 +24,7 @@ export function RiskPanel({ risk }: Props) {
     );
   }
   const first = <T,>(arr: T[]) => (arr.length ? arr[0] : "--");
+  const recommendation = RECOMMENDATION_LABELS[risk.executionRecommendation] ?? risk.executionRecommendation;
   return (
     <article className="info-panel">
       <div className="panel-head tight">
@@ -32,7 +39,7 @@ export function RiskPanel({ risk }: Props) {
         </div>
         <div>
           <dt>Recommendation</dt>
-          <dd>{risk.executionRecommendation}</dd>
+          <dd>{recommendation}</dd>
         </div>
         <div>
           <dt>Key Risk</dt>

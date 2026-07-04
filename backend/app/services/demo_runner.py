@@ -9,9 +9,9 @@ from app.services.backtest_engine import run_backtest as local_run_backtest
 from app.services.hb_facade import health as hb_health
 from app.services.hb_facade import run_backtest as hb_run_backtest
 from app.services.htx_market import get_klines_with_fine, klines_to_dict, make_fine_fetch_callback
+from app.services.htx_paper_execution import run_htx_paper_execution
 from app.services.proof_hasher import generate_proof
 from app.services.risk_explainer import explain_risk
-from app.services.simulator import simulate_trade
 from app.services.strategy_parser import parse_strategy_text
 
 
@@ -51,24 +51,24 @@ def run_demo(strategy_text: str) -> Dict[str, object]:
         backtest_result = backtest.to_dict()
 
     risk = explain_risk(strategy, backtest)
-
-    if hb_reachable:
-        logs = []
-        paper_trade = {
-            "deployable": True,
-            "controller": controller,
-            "engine": "hummingbot",
-        }
-        exec_engine_label = "hummingbot"
-    else:
-        logs = simulate_trade(strategy, klines[:30], fine_klines_map=fine_klines_map)
-        paper_trade = None
-        exec_engine_label = "local"
+    execution = run_htx_paper_execution(
+        strategy,
+        klines[:30],
+        fine_klines_map=fine_klines_map,
+        data_source=data_source,
+    )
+    logs = execution["executionLogs"]
+    paper_trade = {
+        "deployable": hb_reachable,
+        "controller": controller if hb_reachable else None,
+        "engine": "hummingbot" if hb_reachable else None,
+        "role": "optional_p1_validation" if hb_reachable else "htx_paper_mainline",
+    }
 
     proof = generate_proof(
         strategy.to_dict(),
         backtest.to_dict(),
-        [item.to_dict() for item in logs],
+        logs,
         version=strategy.version,
     )
 
@@ -85,13 +85,15 @@ def run_demo(strategy_text: str) -> Dict[str, object]:
         },
         "backtest": backtest.to_dict(),
         "risk": risk,
-        "executionLogs": [item.to_dict() for item in logs],
+        "executionLogs": logs,
         "paperTrade": paper_trade,
         "proof": proof.to_dict(),
         "engine": {
             "health": hb_health_state,
             "backtest": backtest_engine_label,
-            "execution": exec_engine_label,
+            "execution": execution["engine"],
+            "executionSource": execution["source"],
+            "executionPaperMode": execution["paperMode"],
         },
     }
     _write_run_artifacts(result)
@@ -146,7 +148,7 @@ def _write_run_artifacts(result: Dict[str, object]) -> None:
     _write_json(run_dir / "market_meta.json", {key: result["market"][key] for key in ("symbol", "timeframe", "source", "metadata")})
     _write_json(run_dir / "backtest_v1.json", result["backtest"])
     _write_json(run_dir / "risk_report_v1.json", result["risk"])
-    _write_json(run_dir / "simulated_orders.json", result["executionLogs"])
+    _write_json(run_dir / "htx_paper_execution_logs.json", result["executionLogs"])
     _write_json(run_dir / "proof.json", result["proof"])
     (run_dir / "input.txt").write_text(str(result["input"]), encoding="utf-8")
 

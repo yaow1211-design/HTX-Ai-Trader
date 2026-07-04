@@ -11,6 +11,11 @@ def health():
     return hb_facade.health()
 
 
+@router.get("/htx-connector")
+def htx_connector():
+    return hb_facade.get_htx_connector_status()
+
+
 @router.get("/market/candles")
 def candles(
     symbol: str = Query("BTC/USDT"),
